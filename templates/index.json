@@ -54,7 +54,9 @@
         "padding-block-end": 40,
         "toggle_overlay": true,
         "overlay_style": "gradient",
-        "section_width": "full-width"
+        "section_width": "full-width",
+        "media_type_1": "image",
+        "image_1": "shopify://shop_images/fauxhaus-hero.jpg"
       }
     },
     "categories": {
