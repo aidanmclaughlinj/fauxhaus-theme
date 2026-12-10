@@ -97,7 +97,8 @@
     "palette_secondary_button_border": "#394416",
     "palette_selected_variant_background": "#394416",
     "palette_selected_variant_text": "#FAF5ED",
-    "palette_selected_variant_border": "#394416"
+    "palette_selected_variant_border": "#394416",
+    "favicon": "shopify://shop_images/Elegant_cream_F_on_olive.png"
   },
   "presets": {
     "Default": {
