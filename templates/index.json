@@ -20,7 +20,7 @@
             "type_preset": "h1",
             "max_width": "narrow",
             "text_color": "#FAF5ED",
-            "alignment": "left"
+            "alignment": "center"
           },
           "blocks": {}
         },
@@ -31,7 +31,7 @@
             "max_width": "narrow",
             "padding-block-end": 32,
             "text_color": "#FAF5ED",
-            "alignment": "left"
+            "alignment": "center"
           },
           "blocks": {}
         },
@@ -55,20 +55,20 @@
         "button"
       ],
       "settings": {
-        "horizontal_alignment_flex_direction_column": "flex-start",
+        "horizontal_alignment_flex_direction_column": "center",
         "gap": 16,
         "section_height": "full-screen",
         "padding-block-start": 40,
-        "padding-block-end": 72,
+        "padding-block-end": 40,
         "toggle_overlay": true,
-        "overlay_style": "gradient",
+        "overlay_style": "solid",
         "section_width": "full-width",
         "media_type_1": "image",
         "image_1": "shopify://shop_images/fauxhaus-hero.jpg",
-        "overlay_color": "#1a1c12b3",
+        "overlay_color": "#1a1c1259",
         "gradient_direction": "to top",
         "content_direction": "column",
-        "vertical_alignment_flex_direction_column": "flex-end"
+        "vertical_alignment_flex_direction_column": "center"
       }
     },
     "categories": {
