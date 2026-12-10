@@ -102,7 +102,7 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<h2>Featured collections</h2>",
+                "text": "<h3>Featured collections</h3>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -133,7 +133,7 @@
           "settings": {
             "placement": "below_image",
             "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
+            "vertical_alignment": "flex-start",
             "collection_card_gap": 8,
             "border": "none",
             "border_width": 1,
@@ -148,7 +148,7 @@
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "h5",
+                "type_preset": "paragraph",
                 "font": "var(--font-body--family)",
                 "font_size": "",
                 "line_height": "normal",
@@ -158,7 +158,7 @@
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
-                "padding-block-start": 4,
+                "padding-block-start": 12,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
@@ -171,7 +171,7 @@
               "name": "t:names.collection_card_image",
               "static": true,
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "portrait",
                 "toggle_overlay": false,
                 "overlay_color": "#00000026",
                 "overlay_style": "solid",
@@ -195,20 +195,20 @@
       ],
       "settings": {
         "collection_list": [],
-        "layout_type": "editorial",
+        "layout_type": "grid",
         "carousel_on_mobile": false,
-        "columns": 3,
+        "columns": 4,
         "mobile_columns": "2",
-        "columns_gap": 8,
+        "columns_gap": 32,
         "bento_gap": 8,
-        "rows_gap": 8,
+        "rows_gap": 40,
         "max_collections": 4,
         "icons_style": "arrow",
         "icons_shape": "none",
         "section_width": "page-width",
         "gap": 64,
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "padding-block-start": 40,
+        "padding-block-end": 80
       }
     },
     "edit_story": {
