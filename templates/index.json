@@ -18,7 +18,9 @@
           "settings": {
             "text": "<h1>Beauty that lasts.</h1>",
             "type_preset": "h1",
-            "max_width": "narrow"
+            "max_width": "narrow",
+            "text_color": "#FAF5ED",
+            "alignment": "left"
           },
           "blocks": {}
         },
@@ -27,7 +29,9 @@
           "settings": {
             "text": "<p>Artificial florals, botanicals and objects, curated for the modern home.</p>",
             "max_width": "narrow",
-            "padding-block-end": 32
+            "padding-block-end": 32,
+            "text_color": "#FAF5ED",
+            "alignment": "left"
           },
           "blocks": {}
         },
@@ -36,7 +40,11 @@
           "name": "t:names.button",
           "settings": {
             "label": "Shop the collection",
-            "link": "shopify://collections/all"
+            "link": "shopify://collections/all",
+            "style_class": "button-custom",
+            "custom_button_background": "#FAF5ED",
+            "custom_button_text": "#394416",
+            "custom_button_border": "#FAF5ED"
           },
           "blocks": {}
         }
@@ -47,16 +55,20 @@
         "button"
       ],
       "settings": {
-        "horizontal_alignment_flex_direction_column": "center",
+        "horizontal_alignment_flex_direction_column": "flex-start",
         "gap": 16,
         "section_height": "full-screen",
         "padding-block-start": 40,
-        "padding-block-end": 40,
+        "padding-block-end": 72,
         "toggle_overlay": true,
         "overlay_style": "gradient",
         "section_width": "full-width",
         "media_type_1": "image",
-        "image_1": "shopify://shop_images/fauxhaus-hero.jpg"
+        "image_1": "shopify://shop_images/fauxhaus-hero.jpg",
+        "overlay_color": "#1a1c12b3",
+        "gradient_direction": "to top",
+        "content_direction": "column",
+        "vertical_alignment_flex_direction_column": "flex-end"
       }
     },
     "categories": {
