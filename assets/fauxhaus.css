@@ -33,7 +33,8 @@ p {
 
 /* Buttons: small, uppercase, widely spaced, like a printed label */
 .button,
-.button-secondary {
+.button-secondary,
+.button-custom {
   text-transform: uppercase;
   letter-spacing: var(--fx-tracking-wide);
   font-size: 0.75rem;

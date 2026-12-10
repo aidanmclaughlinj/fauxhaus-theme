@@ -25,3 +25,9 @@ Full roadmap and setup guide: https://claude.ai/artifact/MKT2jj2BYEBULfU8qDtHuM
 - Footer newsletter copy updated.
 - No custom Liquid needed: Horizon's sections covered every block. Images and collections are chosen in the theme editor.
 - To do in the editor: hero image, story image, pick 3-4 collections for Shop by category once collections exist.
+
+## Phase 3: Collection and product pages (branch phase-3-collection-product-pages)
+- New custom files: `blocks/fx-breadcrumbs.liquid` (Home / Collection / Product), `sections/fx-collection-pills.liquid` (editable quick-link pills).
+- Collection page: breadcrumbs, serif title, quick-link pills, horizontal filter + sort bar, 4-column portrait grid with wide gaps, swatches, badges top-right.
+- Product page: thumbnails on the left + large portrait photo carousel with zoom, breadcrumbs, serif title, price, button/swatch options, add to cart, low-stock note (5 or fewer), "The FAUXHAUS promise" checklist, accordion (Details & dimensions = product description, Shipping & returns, Care), "Complete the look" recommendations.
+- Not yet: reviews (needs a free reviews app decision), subtitle line like "6 FT TALL" (needs product metafields once real products exist), Shipping & Returns page link.

@@ -1,0 +1,159 @@
+{%- comment -%}
+  FAUXHAUS quick links: a row of soft pill buttons linking to collections
+  or any page (e.g. "Faux Florals", "Vases", "Under $100").
+  Add, reorder and edit pills in the theme editor.
+{%- endcomment -%}
+
+{%- if section.blocks.size > 0 -%}
+  <div
+    class="fx-pills section section--page-width"
+    style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;"
+  >
+    <ul class="fx-pills__list fx-pills__list--{{ section.settings.alignment }}" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign pill_label = block.settings.label
+          if pill_label == blank and block.settings.collection != blank
+            assign pill_label = block.settings.collection.title
+          endif
+          assign pill_url = block.settings.link
+          if pill_url == blank and block.settings.collection != blank
+            assign pill_url = block.settings.collection.url
+          endif
+          assign is_current = false
+          if collection != blank and block.settings.collection != blank and block.settings.collection.handle == collection.handle
+            assign is_current = true
+          endif
+        -%}
+        {%- if pill_label != blank -%}
+          <li {{ block.shopify_attributes }}>
+            <a
+              class="fx-pills__pill{% if is_current %} is-current{% endif %}"
+              href="{{ pill_url | default: '#' }}"
+              {% if is_current %}aria-current="page"{% endif %}
+            >
+              {{- pill_label | escape -}}
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .fx-pills {
+    padding-block: var(--pad-top) var(--pad-bottom);
+  }
+
+  .fx-pills__list {
+    display: flex;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .fx-pills__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fx-pills__list--center {
+    justify-content: center;
+  }
+
+  .fx-pills__pill {
+    display: inline-block;
+    white-space: nowrap;
+    padding: 0.75rem 1.125rem;
+    background: #efe7d8;
+    color: var(--color-foreground, #2a2d21);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .fx-pills__pill:hover,
+  .fx-pills__pill.is-current {
+    background: var(--fx-olive, #394416);
+    color: var(--fx-cream, #faf5ed);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Quick links (pills)",
+  "tag": "section",
+  "class": "fx-pills-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pill",
+      "name": "Pill",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection",
+          "info": "Pick a collection, or leave empty and use the custom link below."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "info": "Leave empty to use the collection name."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Quick links (pills)",
+      "blocks": [
+        { "type": "pill", "settings": { "label": "Faux florals" } },
+        { "type": "pill", "settings": { "label": "Botanicals" } },
+        { "type": "pill", "settings": { "label": "Vases & vessels" } },
+        { "type": "pill", "settings": { "label": "Decorative objects" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
