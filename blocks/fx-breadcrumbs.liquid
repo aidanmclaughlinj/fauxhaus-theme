@@ -1,0 +1,115 @@
+{%- doc -%}
+  FAUXHAUS breadcrumbs: Home / Collection / Product.
+  Works on product and collection pages. Small, uppercase, widely spaced.
+{%- enddoc -%}
+
+{%- liquid
+  assign crumb_collection = collection
+  if crumb_collection == blank and product != blank
+    assign crumb_collection = product.collections | where: 'handle', 'all' | first
+    for c in product.collections
+      if c.handle != 'all' and c.handle != 'frontpage'
+        assign crumb_collection = c
+        break
+      endif
+    endfor
+  endif
+-%}
+
+<nav
+  class="fx-breadcrumbs"
+  aria-label="Breadcrumb"
+  style="--padding-block-start: {{ block.settings.padding-block-start }}px; --padding-block-end: {{ block.settings.padding-block-end }}px;"
+  {{ block.shopify_attributes }}
+>
+  <ol class="fx-breadcrumbs__list">
+    <li><a href="{{ routes.root_url }}">Home</a></li>
+    {%- if crumb_collection != blank -%}
+      <li>
+        {%- if product != blank -%}
+          <a href="{{ crumb_collection.url }}">{{ crumb_collection.title }}</a>
+        {%- else -%}
+          <span aria-current="page">{{ crumb_collection.title }}</span>
+        {%- endif -%}
+      </li>
+    {%- endif -%}
+    {%- if product != blank and block.settings.show_current -%}
+      <li><span aria-current="page">{{ product.title }}</span></li>
+    {%- endif -%}
+  </ol>
+</nav>
+
+{% stylesheet %}
+  .fx-breadcrumbs {
+    width: 100%;
+    padding-block: var(--padding-block-start) var(--padding-block-end);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .fx-breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fx-breadcrumbs__list li + li::before {
+    content: '/';
+    margin-inline-end: 0.5em;
+    opacity: 0.5;
+  }
+
+  .fx-breadcrumbs a {
+    color: var(--fx-olive, #394416);
+    text-decoration: none;
+  }
+
+  .fx-breadcrumbs a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .fx-breadcrumbs [aria-current] {
+    opacity: 0.7;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Breadcrumbs",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_current",
+      "label": "Show product name",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top padding",
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [{ "name": "Breadcrumbs" }]
+}
+{% endschema %}

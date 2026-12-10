@@ -21,7 +21,7 @@
             "max_width": "normal",
             "alignment": "left",
             "type_preset": "h2",
-            "font": "var(--font-body--family)",
+            "font": "var(--font-heading--family)",
             "font_size": "",
             "line_height": "normal",
             "letter_spacing": "normal",
@@ -61,9 +61,19 @@
             "padding-inline-end": 0
           },
           "blocks": {}
+        },
+        "crumbs": {
+          "type": "fx-breadcrumbs",
+          "settings": {
+            "show_current": true,
+            "padding-block-start": 24,
+            "padding-block-end": 8
+          },
+          "blocks": {}
         }
       },
       "block_order": [
+        "crumbs",
         "text_tqQTNE",
         "text_twGGkJ"
       ],
@@ -109,7 +119,7 @@
             "show_swatch_label": false,
             "show_filter_label": false,
             "enable_sorting": true,
-            "enable_grid_density": true,
+            "enable_grid_density": false,
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 0,
@@ -123,7 +133,7 @@
           "type": "_product-card",
           "static": true,
           "settings": {
-            "product_card_gap": 4,
+            "product_card_gap": 6,
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
@@ -137,7 +147,7 @@
             "card-gallery": {
               "type": "_product-card-gallery",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "portrait",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
@@ -179,11 +189,11 @@
                 "show_sale_price_first": true,
                 "show_installments": false,
                 "show_tax_info": false,
-                "type_preset": "h6",
+                "type_preset": "paragraph",
                 "width": "100%",
                 "alignment": "left",
                 "font": "var(--font-body--family)",
-                "font_size": "1rem",
+                "font_size": "",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
@@ -220,17 +230,58 @@
         "mobile_product_card_size": "small",
         "product_grid_width": "centered",
         "full_width_on_mobile": true,
-        "columns_gap_horizontal": 16,
-        "columns_gap_vertical": 24,
+        "columns_gap_horizontal": 32,
+        "columns_gap_vertical": 48,
         "padding-inline-start": 0,
         "padding-inline-end": 0,
-        "padding-block-start": 0,
-        "padding-block-end": 32
+        "padding-block-start": 8,
+        "padding-block-end": 80
       }
+    },
+    "pills": {
+      "type": "fx-collection-pills",
+      "settings": {
+        "alignment": "left",
+        "padding_top": 8,
+        "padding_bottom": 8
+      },
+      "blocks": {
+        "pill_1": {
+          "type": "pill",
+          "settings": {
+            "label": "Faux florals"
+          }
+        },
+        "pill_2": {
+          "type": "pill",
+          "settings": {
+            "label": "Botanicals"
+          }
+        },
+        "pill_3": {
+          "type": "pill",
+          "settings": {
+            "label": "Vases & vessels"
+          }
+        },
+        "pill_4": {
+          "type": "pill",
+          "settings": {
+            "label": "Decorative objects"
+          }
+        }
+      },
+      "block_order": [
+        "pill_1",
+        "pill_2",
+        "pill_3",
+        "pill_4"
+      ]
     }
   },
   "order": [
     "section",
+    "pills",
     "main"
   ]
 }
