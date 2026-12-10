@@ -12,3 +12,10 @@ Full roadmap and setup guide: https://claude.ai/artifact/MKT2jj2BYEBULfU8qDtHuM
 ## Open issues
 - Logo file (SVG) needed, or a wordmark gets designed in Phase 1.
 - Horizon upstream updates are merged by hand; record the version each time.
+
+## Phase 1: Brand foundation (branch phase-1-brand-foundation)
+- Theme settings (config/settings_data.json, editable in Theme settings): cream background #FAF5ED, near-black olive text #2A2D21, olive #394416 buttons and selected states, square corners everywhere, Cormorant (headings) + Jost (body), thin icons, wider page width, subtle image zoom on hover. Saved also as the "FAUXHAUS" style preset.
+- Header: centered logo, small uppercase menu, thin bottom border, country/language pickers hidden, announcement bar text.
+- assets/fauxhaus.css: small brand layer (uppercase tracked buttons, balanced headings, selection color). Loaded after base.css.
+- docs/brand/: web-ready logo files (olive wordmark, cream wordmark for dark backgrounds, 512px favicon). Upload these in the theme editor: Theme settings > Logo and favicon.
+- .shopifyignore keeps docs and markdown out of the Shopify upload.

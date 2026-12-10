@@ -1,0 +1,55 @@
+/*
+ * FAUXHAUS brand layer
+ * --------------------------------------------------------------
+ * Small, deliberate refinements on top of Horizon's base.css.
+ * Colors, fonts, sizes and corner radii live in the theme editor
+ * (Theme settings), not here, so they stay editable without code.
+ * Keep this file short: if a change can be a theme setting, make
+ * it a setting instead.
+ */
+
+:root {
+  --fx-olive: #394416;
+  --fx-cream: #faf5ed;
+  --fx-tracking-wide: 0.14em;
+}
+
+/* Text selection in brand colors */
+::selection {
+  background-color: var(--fx-olive);
+  color: var(--fx-cream);
+}
+
+/* Editorial headings: classic serif details */
+h1, h2, h3, h4,
+.h1, .h2, .h3, .h4 {
+  font-feature-settings: 'kern', 'liga', 'lnum';
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Buttons: small, uppercase, widely spaced, like a printed label */
+.button,
+.button-secondary {
+  text-transform: uppercase;
+  letter-spacing: var(--fx-tracking-wide);
+  font-size: 0.75rem;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Quieter, more refined links inside body copy */
+.rte a,
+.text-block a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+/* Images settle in gently rather than popping */
+@media (prefers-reduced-motion: no-preference) {
+  img {
+    transition: opacity 0.4s ease;
+  }
+}
