@@ -19,3 +19,9 @@ Full roadmap and setup guide: https://claude.ai/artifact/MKT2jj2BYEBULfU8qDtHuM
 - assets/fauxhaus.css: small brand layer (uppercase tracked buttons, balanced headings, selection color). Loaded after base.css.
 - docs/brand/: web-ready logo files (olive wordmark, cream wordmark for dark backgrounds, 512px favicon). Upload these in the theme editor: Theme settings > Logo and favicon.
 - .shopifyignore keeps docs and markdown out of the Shopify upload.
+
+## Phase 2: Editorial homepage (branch phase-2-editorial-homepage)
+- templates/index.json rebuilt from Horizon presets with FAUXHAUS copy. Order (per Aidan): full-screen hero, Featured pieces (4 portrait product cards), Featured collections, The art of the everlasting (story), brand quote, three brand promises.
+- Footer newsletter copy updated.
+- No custom Liquid needed: Horizon's sections covered every block. Images and collections are chosen in the theme editor.
+- To do in the editor: hero image, story image, pick 3-4 collections for Shop by category once collections exist.
